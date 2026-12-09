@@ -1,0 +1,4 @@
+backend/.env
+backend/weeklyloan_demo.db
+backend/__pycache__/
+backend/.venv/

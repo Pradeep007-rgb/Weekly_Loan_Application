@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d36">
+  <title>Sign in | WeeklyLoan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-visual">
+      <a class="brand brand-on-dark" href="#"><span class="brand-mark">W</span><span>weekly<span class="brand-light">loan</span><small>MANAGEMENT SUITE</small></span></a>
+      <div class="auth-message"><div class="eyebrow"><span class="live-dot"></span> WEEKLY LOAN OPERATIONS</div><h1>Clarity in every<br><span>collection.</span></h1><p>A calm, transparent workspace to manage customers, schedules and weekly collections.</p>
+        <div class="auth-mini-card"><div class="mini-icon">↗</div><div><b>Built for visibility</b><small>Keep every installment and charge accounted for.</small></div><span class="mini-check">✓</span></div>
+      </div>
+      <div class="auth-visual-footer">A prototype for management workflows · Not a lending or payment platform</div>
+    </section>
+    <section class="auth-panel"><form class="auth-form" id="loginForm">
+      <div class="auth-mobile-brand"><a class="brand" href="#"><span class="brand-mark">W</span><span>weekly<span class="brand-light">loan</span></span></a></div>
+      <div class="eyebrow muted-eyebrow">WELCOME BACK</div><h2>Sign in to your account</h2><p class="auth-sub">Use your authorized staff or administrator account.</p>
+      <label class="form-label" for="email">Email address</label><input class="form-input" type="email" id="email" autocomplete="username" placeholder="name@company.com" required>
+      <label class="form-label" for="password">Password</label><input class="form-input" type="password" id="password" autocomplete="current-password" placeholder="Enter your password" required>
+      <p class="form-error" id="msg" role="alert"></p>
+      <button class="button button-primary button-wide" type="submit">Sign in <span>→</span></button>
+      <div class="auth-demo"><span class="demo-dot"></span><span><b>Local demo access</b><br>admin@weeklyloan.demo · demo1234</span></div>
+      <div class="auth-legal">Demo only. Do not enter real customer information. Ensure legal and regulatory approvals before any production lending use.</div>
+    </form></section>
+  </main>
+  <script src="api.js"></script>
+  <script>
+    if (Session.get()) location.replace("dashboard.html");
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("msg");
+      message.textContent = "";
+      try {
+        const account = await API.login(document.getElementById("email").value.trim(), document.getElementById("password").value);
+        Session.set(account);
+        location.replace("dashboard.html");
+      } catch (error) { message.textContent = error.message; }
+    });
+  </script>
+</body>
+</html>

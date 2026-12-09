@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d36">
+  <title>Weekly Loan | Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Weekly Loan home"><span class="brand-mark">W</span><span>weekly<span class="brand-light">loan</span><small>MANAGEMENT SUITE</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="customers"><span class="nav-icon">♙</span> Customers <span class="nav-count" id="customerCount">0</span></button>
+        <button class="nav-item" data-page="loans"><span class="nav-icon">▤</span> Loans</button>
+        <button class="nav-item" data-page="collections"><span class="nav-icon">↗</span> Collections</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="demo-dot"></span><div><b>Demo mode</b><small>No money is processed</small></div></div>
+        <button class="profile-button" id="logout"><span class="profile-avatar">AD</span><span class="profile-details"><b id="profileName">Administrator</b><small id="profileRole">Admin account</small></span><span class="logout-icon">↪</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><b id="pageCrumb">Overview</b></div>
+        <div class="topbar-right">
+          <div class="today-label"><span class="live-dot"></span><span id="todayLabel"></span></div>
+          <button class="icon-button" id="notificationButton" title="Notifications" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+      <div id="viewRoot" class="view-root"><div class="loading-state">Loading your workspace…</div></div>
+      <footer class="footer-note">WeeklyLoan is a management prototype. No lending, transfers or payment processing are enabled.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
