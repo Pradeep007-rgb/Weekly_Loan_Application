@@ -35,12 +35,40 @@ class LoanApiTests(unittest.TestCase):
                                 headers={"X-CSRF-Token": self.csrf_token})
 
     def test_application_shell_and_static_assets_are_served(self):
-        for path in ("/", "/dashboard.html", "/dashboard.js", "/styles.css"):
+        for path in ("/", "/signup.html", "/dashboard.html", "/dashboard.js", "/styles.css"):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200)
             response.get_data()
             response.close()
         self.assertEqual(self.client.get("/api/health").get_json()["mode"], "demo")
+
+    def test_public_signup_creates_staff_only_and_rejects_invalid_or_duplicate_accounts(self):
+        invalid_password = self.client.post("/api/signup", json={
+            "name": "New Staff", "email": "new.staff@example.test", "password": "short",
+        })
+        self.assertEqual(invalid_password.status_code, 400)
+        invalid_email = self.client.post("/api/signup", json={
+            "name": "New Staff", "email": "not-an-email", "password": "long-enough-password",
+        })
+        self.assertEqual(invalid_email.status_code, 400)
+
+        response = self.client.post("/api/signup", json={
+            "name": "New Staff", "email": "New.Staff@example.test",
+            "password": "long-enough-password", "role": "admin",
+        })
+        self.assertEqual(response.status_code, 201)
+        user = response.get_json()
+        self.assertEqual(user["role"], "staff")
+        self.assertEqual(user["email"], "new.staff@example.test")
+        self.assertEqual(self.client.get("/api/reports").status_code, 403)
+
+        duplicate = self.client.post(
+            "/api/signup",
+            json={"name": "Another Staff", "email": "new.staff@example.test",
+                  "password": "another-long-password"},
+            headers={"X-CSRF-Token": user["csrf_token"]},
+        )
+        self.assertEqual(duplicate.status_code, 409)
 
     def create_customer(self, mobile="9988776655", assigned_staff_id=None):
         self.login()

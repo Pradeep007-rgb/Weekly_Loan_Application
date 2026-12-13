@@ -27,7 +27,7 @@ SUPABASE_DATABASE_URL = os.environ.get("SUPABASE_DB_URL")
 DEMO_LATE_CHARGE = 100.00
 OVERDUE_WEEKLY_INTEREST_RATE = 0.10
 app = Flask(__name__, static_folder=str(FRONTEND), static_url_path="")
-app.secret_key = os.environ.get("WEEKLYLOAN_SECRET", "local-demo-change-this-secret")
+app.secret_key = os.environ.get("WEEKLYLOAN_SECRET", "").strip() or secrets.token_urlsafe(32)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 
 try:
@@ -228,7 +228,7 @@ def enforce_csrf():
 
 
 def initialize_db():
-    if SUPABASE_DATABASE_URL and app.secret_key == "local-demo-change-this-secret":
+    if SUPABASE_DATABASE_URL and not os.environ.get("WEEKLYLOAN_SECRET", "").strip():
         raise RuntimeError("Set WEEKLYLOAN_SECRET to a private random value before using Supabase.")
     if not SUPABASE_DATABASE_URL:
         DATABASE.parent.mkdir(parents=True, exist_ok=True)
@@ -480,6 +480,41 @@ def login():
     session["csrf_token"] = secrets.token_urlsafe(32)
     return jsonify(id=user["id"], name=user["full_name"], email=user["email"], role=user["role"],
                    csrf_token=session["csrf_token"])
+
+
+@app.post("/api/signup")
+def signup():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return response_error("Enter your name, email address and password.")
+    name = payload.get("name")
+    email = payload.get("email")
+    password = payload.get("password")
+    if not isinstance(name, str) or not name.strip() or len(name.strip()) > 120:
+        return response_error("Enter your name (up to 120 characters).")
+    if not isinstance(email, str):
+        return response_error("Enter a valid email address.")
+    email = email.strip().lower()
+    if len(email) > 160 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return response_error("Enter a valid email address.")
+    if not isinstance(password, str) or len(password) < 12 or len(password) > 128:
+        return response_error("Your password must be between 12 and 128 characters.")
+
+    con = db()
+    try:
+        cursor = con.execute(
+            "INSERT INTO users(full_name,email,password_hash,role) VALUES(?,?,?,?)",
+            (name.strip(), email, generate_password_hash(password), "staff"))
+        con.commit()
+    except INTEGRITY_ERRORS:
+        con.rollback()
+        return response_error("An account with this email already exists.", 409)
+
+    session.clear()
+    session["user_id"] = cursor.lastrowid
+    session["csrf_token"] = secrets.token_urlsafe(32)
+    return jsonify(id=cursor.lastrowid, name=name.strip(), email=email, role="staff",
+                   csrf_token=session["csrf_token"]), 201
 
 
 @app.post("/api/logout")

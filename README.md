@@ -64,6 +64,7 @@ The local SQLite database is not copied to Supabase automatically. Back up the p
 ## Application features
 
 - Admin and staff sign-in with server-validated role permissions and hashed passwords.
+- Public staff account registration; administrator accounts can only be provisioned by the configured bootstrap process or an existing administrator.
 - Same-origin session cookies and CSRF-token validation for state-changing API requests; staff queries are limited to assigned customers.
 - Admin customer create, view, edit, deactivate and delete (deletion is blocked when loan records exist); customer codes use the `WL-C1416` prefix followed by a sequential number, such as `WL-C1416001`; staff see assigned customers.
 - Admin loan creation with a fixed 10-week term, an automatically generated weekly schedule, and separately represented principal and interest. The entered loan start date is stored as a date-only value; installment one is due one week after that date.

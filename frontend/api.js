@@ -25,6 +25,7 @@ const API = (() => {
   const json = (method, body) => ({ method, body });
   return {
     login: (email, password) => request("/api/login", json("POST", { email, password })),
+    signup: (name, email, password) => request("/api/signup", json("POST", { name, email, password })),
     logout: () => request("/api/logout", json("POST", {})),
     me: () => request("/api/me"),
     dashboard: () => request("/api/dashboard"),
