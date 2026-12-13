@@ -65,7 +65,7 @@ The local SQLite database is not copied to Supabase automatically. Back up the p
 
 ## Deploy to Vercel
 
-The root `pyproject.toml` configures Vercel to load the Flask app from `backend.app:app`. The root `requirements.txt` installs the backend dependencies. Vercel functions do not provide persistent local SQLite storage, so configure Supabase Postgres before deploying. In the Vercel project settings, add `SUPABASE_DB_URL` and a private random `WEEKLYLOAN_SECRET`. If the Supabase database is empty, also set `WEEKLYLOAN_BOOTSTRAP_ADMIN_EMAIL` and `WEEKLYLOAN_BOOTSTRAP_ADMIN_PASSWORD` (at least 12 characters). Redeploy after setting the variables.
+The root `pyproject.toml` configures Vercel to load the Flask app from `backend.app:app` and declares its Python runtime dependencies. The root `requirements.txt` also references the backend dependency list for pip-based environments. Vercel functions do not provide persistent local SQLite storage, so configure Supabase Postgres before deploying. In the Vercel project settings, add `SUPABASE_DB_URL` and a private random `WEEKLYLOAN_SECRET`. If the Supabase database is empty, also set `WEEKLYLOAN_BOOTSTRAP_ADMIN_EMAIL` and `WEEKLYLOAN_BOOTSTRAP_ADMIN_PASSWORD` (at least 12 characters). Redeploy after setting the variables.
 
 ## Application features
 
