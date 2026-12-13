@@ -9,6 +9,7 @@ A responsive loan-management prototype with a Flask server-side API and a local 
 ```text
 student-dashboard/
 ├── README.md
+├── pyproject.toml             Vercel Flask entry point
 ├── backend/
 │   ├── app.py                 Flask API, authentication and SQLite/Supabase Postgres persistence
 │   ├── requirements.txt       Python dependencies
@@ -60,6 +61,10 @@ To reset the demo data, stop the server and remove only `backend\weeklyloan_demo
 4. Install dependencies and run the backend as above. With `SUPABASE_DB_URL` configured, the backend creates the application tables in the connected Postgres schema. A first administrator is created only when the database has no users and both bootstrap values are configured. Demo records are not seeded into Supabase.
 
 The local SQLite database is not copied to Supabase automatically. Back up the project and confirm the target schema is empty or appropriate before connecting. The application has not been hardened for real lending data or production use.
+
+## Deploy to Vercel
+
+The root `pyproject.toml` configures Vercel to load the Flask app from `backend.app:app`. Vercel functions do not provide persistent local SQLite storage, so configure Supabase Postgres before deploying. In the Vercel project settings, add `SUPABASE_DB_URL` and a private random `WEEKLYLOAN_SECRET`. If the Supabase database is empty, also set `WEEKLYLOAN_BOOTSTRAP_ADMIN_EMAIL` and `WEEKLYLOAN_BOOTSTRAP_ADMIN_PASSWORD` (at least 12 characters). Redeploy after setting the variables.
 
 ## Application features
 
